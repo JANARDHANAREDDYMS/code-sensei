@@ -1,0 +1,5 @@
+[
+  {"questionId":"1","title":"Two Sum","description":"Return the indices of two numbers that add up to the target.","topics":["Array","Hash Table"],"difficulty":"easy","starterCode":{"python":"def solution(nums, target):\n    pass"},"testCases":["[2,7],9"],"testAnswers":["[0,1]"],"hints":["reference hint excluded from agent context"]},
+  {"questionId":"2","title":"Longest Substring Without Repeating Characters","description":"Find the length of the longest substring without duplicate characters.","topics":["String"],"difficulty":"medium","starterCode":{"python":"def solution(s):\n    pass"},"testCases":[],"testAnswers":[]},
+  {"questionId":"12","title":"Move Zeroes","description":"Move zeroes to the end while preserving the order of nonzero elements.","topics":["Array","Two Pointers"],"difficulty":"easy","starterCode":{"python":"def solution(nums):\n    pass"},"testCases":[],"testAnswers":[]}
+]

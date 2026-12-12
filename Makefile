@@ -62,3 +62,25 @@ seed_opensearch:
 %:
 	@:
 
+
+# MCP agent platform (Python 3.11+)
+AGENT_PYTHON ?= .venv/bin/python
+SAMPLE_QUESTIONS = $(CURDIR)/infrastructure/lib/storage/dynamo-stack/data/questions.json
+
+.PHONY: install_agents demo_agents run_agents test_agents evaluate_agents
+
+install_agents:
+	python3 -m venv .venv
+	$(AGENT_PYTHON) -m pip install -e './services/agent-platform[test]'
+
+demo_agents:
+	CODESENSEI_STORE=sqlite CODESENSEI_QUESTIONS_PATH="$(SAMPLE_QUESTIONS)" $(AGENT_PYTHON) -m codesensei_agents demo
+
+run_agents:
+	$(AGENT_PYTHON) -m codesensei_agents serve
+
+test_agents:
+	$(AGENT_PYTHON) -m pytest -q tests/agents
+
+evaluate_agents:
+	CODESENSEI_STORE=sqlite CODESENSEI_QUESTIONS_PATH="$(SAMPLE_QUESTIONS)" $(AGENT_PYTHON) evaluations/run_prompt_injection.py

@@ -176,3 +176,6 @@ cython_debug/
 # Default DS store file
 .DS_Store
 src/lib/assessment/tentative/
+# Agent platform local state and generated evaluation artifacts
+.local/
+prompt-injection-report.json

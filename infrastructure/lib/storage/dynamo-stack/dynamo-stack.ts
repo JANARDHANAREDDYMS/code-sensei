@@ -4,6 +4,7 @@ import { Construct } from "constructs";
 import { DynamoTables } from "./schema/dynamo-schemas";
 
 export class DynamoStack extends cdk.Stack {
+  public readonly agentStateTable: TableV2;
   public readonly userTable: TableV2;
   public readonly questionBankTable: TableV2;
   public readonly assessmentsTable: TableV2;
@@ -12,6 +13,15 @@ export class DynamoStack extends cdk.Stack {
 
   constructor(scope: Construct, id: string, props?: cdk.StackProps) {
     super(scope, id, props);
+
+    this.agentStateTable = new TableV2(this, "AgentStateTable", {
+      tableName: "AgentStateTable",
+      partitionKey: { name: "pk", type: cdk.aws_dynamodb.AttributeType.STRING },
+      removalPolicy: cdk.RemovalPolicy.RETAIN,
+    });
+    new cdk.CfnOutput(this, "AgentStateTableName", {
+      value: this.agentStateTable.tableName,
+    });
 
     // USERS
     this.userTable = new TableV2(this, DynamoTables.USERS, {
