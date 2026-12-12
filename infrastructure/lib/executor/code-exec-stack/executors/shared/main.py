@@ -1,3 +1,4 @@
+import hashlib
 import subprocess
 import tempfile
 import json
@@ -30,12 +31,16 @@ def execute_code():
         
         new_payload = payload.copy()
         new_payload.pop("userCode", None)
+        new_payload["executedCodeHash"] = hashlib.sha256(code.encode()).hexdigest()
         new_payload["results"] = results
-        lambda_client.invoke(
+        response = lambda_client.invoke(
             FunctionName=lambda_name,
             InvocationType="RequestResponse",
             Payload=json.dumps(new_payload).encode(),
         )
+        result_response = json.loads(response["Payload"].read())
+        if response.get("FunctionError") or result_response.get("statusCode", 500) >= 400:
+            raise RuntimeError("Results manager rejected execution output")
         return "Executed", 200
     except Exception as e:
         print(f"Error: {e}")

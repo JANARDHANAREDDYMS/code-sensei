@@ -10,20 +10,23 @@ import {
   Group,
   MultiSelect,
   NumberInput,
+  Textarea,
 } from "@mantine/core";
 
 interface NewAssessentProps {
-  handleSubmit: (data: Configuration) => void;
+  handleSubmit: (data: Configuration) => void | Promise<void>;
+  allowGoals?: boolean;
 }
 
-function NewAssessentPage({ handleSubmit }: NewAssessentProps) {
+function NewAssessentPage({ handleSubmit, allowGoals = false }: NewAssessentProps) {
+  const [goals, setGoals] = useState("");
   const [topics, setTopics] = useState<Topic[]>([]);
   const [difficulty, setDifficulty] = useState<Difficulty[]>([]);
   const [duration, setDuration] = useState<number>(10);
   const [numberOfQuestions, setNumberOfQuestions] = useState<number>(2);
   const [disabled, setDisabled] = useState<boolean>(false);
 
-  const handleSubmitNative = () => {
+  const handleSubmitNative = async () => {
     setDuration(10);
     if (topics.length === 0) {
       alert("Please select at least one topic");
@@ -40,13 +43,13 @@ function NewAssessentPage({ handleSubmit }: NewAssessentProps) {
 
     setDisabled(true);
     const configuration: Configuration = {
+      goals,
       selectedTopics: topics,
       selectedDifficulty: difficulty,
       selectedDuration: duration,
       numberOfQuestions: numberOfQuestions,
     };
-    handleSubmit(configuration);
-    // setDisabled(false);
+    try { await handleSubmit(configuration); } finally { setDisabled(false); }
   };
 
   return (
@@ -77,6 +80,8 @@ function NewAssessentPage({ handleSubmit }: NewAssessentProps) {
         withAsterisk
         clearable
       />
+      {allowGoals && <Textarea label="Practice goals" placeholder="What would you like to improve?" value={goals}
+        maxLength={2000} onChange={event => setGoals(event.currentTarget.value)} mt="sm" />}
       <NumberInput
         label="Number of Questions"
         placeholder="Enter number of questions"

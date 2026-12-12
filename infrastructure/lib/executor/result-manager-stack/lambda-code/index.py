@@ -2,6 +2,7 @@ import os
 import json
 import boto3
 from decimal import Decimal
+from agent_results import ingest_agent_result
 from dynamo_schemas import *
 from dynamo_reader import *
 
@@ -71,6 +72,8 @@ def send_socket_message(connection_id, data, domain_name, stage):
         print(f"Connection {connection_id} is gone.")
 
 def handler(event, context):
+    if event.get("agentExecution"):
+        return ingest_agent_result(event)
     print(event)
 
     userID = event.get("userID")

@@ -35,6 +35,7 @@ export interface Scope {
 export interface MessageType {
   sender: "user" | "bot";
   text: string;
+  level?: number;
 }
 
 export enum Topic {
@@ -77,6 +78,7 @@ export interface Question {
 }
 
 export interface Configuration {
+  goals?: string;
   selectedTopics: Topic[];
   selectedDifficulty: Difficulty[];
   selectedDuration: number;

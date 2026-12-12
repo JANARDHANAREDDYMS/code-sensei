@@ -1,4 +1,4 @@
-import { Card, Group, Paper, ScrollArea, Text, TextInput } from "@mantine/core";
+import { Badge, Button, Card, Group, Paper, ScrollArea, Text, TextInput } from "@mantine/core";
 import { useEffect, useRef } from "react";
 import type { MessageType } from "../../../common/CustomTypes";
 
@@ -7,6 +7,8 @@ interface ChatBotProps {
   userMessage: string;
   setUserMessage: (data: any) => void;
   handleSend: () => void;
+  disabled?: boolean;
+  sending?: boolean;
 }
 
 function ChatBotComponent({
@@ -14,6 +16,8 @@ function ChatBotComponent({
   userMessage,
   setUserMessage,
   handleSend,
+  disabled = false,
+  sending = false,
 }: ChatBotProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
 
@@ -46,6 +50,7 @@ function ChatBotComponent({
                 color: msg.sender === "user" ? "white" : "black",
               }}
             >
+              {msg.level && <Badge size="sm" variant="light" mb="xs">Level {msg.level} · {msg.level === 1 ? "Conceptual" : msg.level === 2 ? "Directional" : "Pseudocode"}</Badge>}
               <Text>{msg.text}</Text>
             </Paper>
           </Group>
@@ -56,12 +61,14 @@ function ChatBotComponent({
         <TextInput
           placeholder="Type a message..."
           value={userMessage}
+          disabled={disabled}
           variant="filled"
           onChange={(e) => setUserMessage(e.currentTarget.value)}
           onKeyDown={(e) => {
-            if (e.key === "Enter") handleSend();
+            if (e.key === "Enter" && !disabled) handleSend();
           }}
         />
+        <Button onClick={handleSend} disabled={disabled || !userMessage.trim()} loading={sending}>Send</Button>
       </Group>
     </Card>
   );

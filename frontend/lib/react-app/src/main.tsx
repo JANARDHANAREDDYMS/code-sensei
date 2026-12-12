@@ -1,15 +1,18 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import App from "./App.tsx";
+import AgentApp from "./agents/AgentApp";
 import "@mantine/core/styles.css";
 import { ColorSchemeScript, MantineProvider } from "@mantine/core";
 import { AuthProvider } from "react-oidc-context";
 
-const redirectUri = (window as any).env.REDIRECT_URL;
-const clientId = (window as any).env.CLIENT_ID;
-const authority = (window as any).env.AUTHORITY;
-const socketURL = (window as any).env.SOCKET_URL;
-const httpURL = (window as any).env.HTTP_URL;
+const runtime = (window as any).env || {};
+const redirectUri = runtime.REDIRECT_URL;
+const clientId = runtime.CLIENT_ID;
+const authority = runtime.AUTHORITY;
+const socketURL = runtime.SOCKET_URL;
+const httpURL = runtime.HTTP_URL;
+const agentURL = runtime.AGENT_API_URL;
 
 // const redirectUri = "http://localhost:5173/";
 // const clientId = import.meta.env.VITE_CLIENT_ID;
@@ -30,7 +33,7 @@ createRoot(document.getElementById("root")!).render(
     <ColorSchemeScript forceColorScheme="dark" />
     <MantineProvider forceColorScheme="dark">
       <AuthProvider {...cognitoAuthConfig}>
-        <App socketURL={socketURL} httpURL={httpURL} />
+        {agentURL ? <AgentApp agentURL={agentURL} /> : <App socketURL={socketURL} httpURL={httpURL} />}
       </AuthProvider>
     </MantineProvider>
   </StrictMode>

@@ -19,7 +19,7 @@ def handler(event, context):
     for record in event["Records"]:
         try:
             body = json.loads(record["body"])
-            print(f"Received message: {body}")
+            print("Received execution job")
             url = get_url(body["userSelectedLanguage"])
 
             request = urllib.request.Request(
@@ -30,5 +30,6 @@ def handler(event, context):
                 print(f"Response from service: {response_body}")
         except Exception as e:
             print(f"Error processing message: {str(e)}")
+            raise  # Fail the batch so SQS retries instead of dropping the execution result.
 
     return "200 OK"
